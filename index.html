@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guang Wei</title>
+  <meta name="description" content="Guang Wei is a computer science student at NTU who is interested in AI. Projects: 3D neuron meshes and an ultrawide video scaler.">
+  <meta property="og:title" content="Guang Wei">
+  <meta property="og:description" content="Computer science student at NTU, interested in AI.">
+  <meta property="og:image" content="https://tgw6201.github.io/assets/neuron-close.webp">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%232457c5'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1>Guang Wei</h1>
+  <p class="intro">I'm a computer science student at Nanyang Technological University (NTU), Singapore, and I'm interested in AI.</p>
+  <p class="links">
+    <a href="#neuron">Neuron meshes</a>
+    <a href="#ultrawide">Ultrawide Scaler</a>
+    <a href="https://github.com/tgw6201">GitHub</a>
+  </p>
+</header>
+
+<main>
+
+  <section class="project" id="neuron">
+    <h2>Neuron Mesh Reconstruction</h2>
+    <p>Turns the traced skeleton of a neuron into a 3D surface that can be used for simulation. This is my Final Year Project at NTU, and it is still in progress.</p>
+
+    <div class="images">
+      <figure>
+        <img src="assets/neuron-skeleton.webp" width="1200" height="1020" alt="A neuron drawn as thin lines joining a tree of dots">
+        <figcaption>Input: a skeleton of 683 points, each with a radius</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/neuron-mesh.webp" width="1200" height="1020" alt="The same neuron as a smooth, solid blue 3D shape with a round cell body and branches">
+        <figcaption>Output: one closed surface of 88,196 triangles</figcaption>
+      </figure>
+      <figure class="wide">
+        <img src="assets/neuron-close.webp" width="1200" height="500" alt="Close-up of a branching point, showing the triangles that make up the surface">
+        <figcaption>Up close, the triangles get smaller where the branches get thinner</figcaption>
+      </figure>
+    </div>
+
+    <p>Neurons traced under a microscope are stored as points and lines, with no surface to simulate or print. My program starts from a single sphere at the cell body and grows it along the skeleton, tidying the triangles as it goes, until it covers the whole neuron.</p>
+    <p>It is a reimplementation of a method by <a href="https://doi.org/10.3389/fninf.2022.953930">Zhu et al. (2022)</a>, which was published without source code. I also built a tool that compares it with other meshing programs, and checks whether each result can really be used for simulation.</p>
+    <p class="tech">Python, NumPy, SciPy, TetGen</p>
+    <p class="credit">Neuron: mouse retinal ganglion cell <a href="https://doi.org/10.1016/j.visres.2010.08.039">Badea2011Fig2Ca-R</a>, from <a href="https://neuromorpho.org">NeuroMorpho.Org</a>.</p>
+    <!-- When the repository is public, add:
+    <p><a href="https://github.com/tgw6201/Neuron_Mesh_Reconstruction">View the code</a></p> -->
+  </section>
+
+  <section class="project" id="ultrawide">
+    <h2>Ultrawide Scaler</h2>
+    <p>Makes ordinary 16:9 video fill an ultrawide screen, without cutting anything off.</p>
+
+    <div class="images">
+      <figure>
+        <img src="assets/ultrawide-before.webp" width="1720" height="720" loading="lazy" alt="A cartoon scene on an ultrawide screen, with black bars on the left and right">
+        <figcaption>Before: black bars on both sides</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/ultrawide-after.webp" width="1720" height="720" loading="lazy" alt="The same scene filling the whole screen, with the characters close to their original shape">
+        <figcaption>After: the tree and grass stretch, while the characters stay close to their true shape</figcaption>
+      </figure>
+    </div>
+
+    <p>Two small AI models find what matters in the picture, such as faces, things that stand out and lettering. Those parts keep their shape as well as possible, and the background stretches to fill the rest. Each shot gets one steady shape, so the picture hardly wobbles.</p>
+    <p>It works live on YouTube through a Chrome extension, or converts a video file. Everything runs on your own computer, and the models are only 5 MB together.</p>
+    <p class="tech">Python, JavaScript, ONNX Runtime, FFmpeg, U2-Net, YuNet</p>
+    <p class="credit">Pictures adapted from <a href="https://peach.blender.org">Big Buck Bunny</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+    <!-- When the project is on GitHub, add:
+    <p><a href="https://github.com/tgw6201/Ultrawide_scaler">View the code</a></p> -->
+  </section>
+
+</main>
+
+<footer>
+  <p><a href="https://github.com/tgw6201">github.com/tgw6201</a></p>
+</footer>
+
+</body>
+</html>

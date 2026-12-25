@@ -1,0 +1,150 @@
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --ink: #16191f;
+  --muted: #5a6270;
+  --line: #e3e6eb;
+  --accent: #2457c5;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #111318;
+    --ink: #eceef2;
+    --muted: #a2a9b6;
+    --line: #2a2e37;
+    --accent: #8fb3ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+header,
+main,
+footer {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1,
+h2 {
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(40px, 7vw, 60px);
+}
+
+h2 {
+  font-size: clamp(26px, 4vw, 34px);
+}
+
+p {
+  max-width: 66ch;
+  margin: 16px 0 0;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Intro */
+
+header {
+  padding-top: clamp(64px, 12vw, 128px);
+  padding-bottom: clamp(48px, 8vw, 88px);
+}
+
+.intro {
+  font-size: 21px;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+/* Projects */
+
+.project {
+  border-top: 1px solid var(--line);
+  padding: clamp(40px, 7vw, 72px) 0;
+}
+
+.images {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 28px 0;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+figure {
+  margin: 0;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+figcaption {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.tech,
+.credit {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.credit {
+  margin-top: 6px;
+}
+
+footer {
+  padding-bottom: 48px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+footer p {
+  max-width: none;
+  margin: 0;
+  border-top: 1px solid var(--line);
+  padding-top: 24px;
+}
+
+@media (max-width: 640px) {
+  .images {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

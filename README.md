@@ -1,0 +1,14 @@
+# tgw6201.github.io
+
+My portfolio site: plain HTML and CSS, with no build step.
+
+- `index.html`: all the text
+- `style.css`: the look, including light and dark mode
+- `assets/`: the images
+
+## Add a project
+
+Copy one `<section class="project">` block in `index.html`, change the text, and put its images in
+`assets/`. Give each image an `alt` text, and set `width` and `height` to its real size.
+
+Open `index.html` in a browser to preview.
