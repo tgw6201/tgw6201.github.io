@@ -4,82 +4,363 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Guang Wei</title>
-  <meta name="description" content="Guang Wei is a computer science student at NTU who is interested in AI. Projects: 3D neuron meshes and an ultrawide video scaler.">
+  <meta name="description" content="Guang Wei is a computer science student at NTU, Singapore, who is interested in AI. Projects: 3D neuron meshes and an ultrawide video scaler.">
+  <meta name="theme-color" content="#17357a">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tgw6201.github.io/">
   <meta property="og:title" content="Guang Wei">
-  <meta property="og:description" content="Computer science student at NTU, interested in AI.">
-  <meta property="og:image" content="https://tgw6201.github.io/assets/neuron-close.webp">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='12' fill='%232457c5'/></svg>">
+  <meta property="og:description" content="Computer science student at NTU, Singapore, interested in AI.">
+  <meta property="og:image" content="https://tgw6201.github.io/assets/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%2317357a'/><circle cx='11' cy='20' r='5' fill='white'/><path d='M14 17 L20 11 M20 11 L26 10 M20 11 L21 5' stroke='white' stroke-width='2.5' stroke-linecap='round'/></svg>">
+  <link rel="preload" href="assets/font/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
-<header>
-  <h1>Guang Wei</h1>
-  <p class="intro">I'm a computer science student at Nanyang Technological University (NTU), Singapore, and I'm interested in AI.</p>
-  <p class="links">
-    <a href="#neuron">Neuron meshes</a>
-    <a href="#ultrawide">Ultrawide Scaler</a>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <nav class="wrap" aria-label="Main">
+    <a href="#projects">Projects</a>
+    <a href="#about">About</a>
     <a href="https://github.com/tgw6201">GitHub</a>
-  </p>
-</header>
+  </nav>
 
-<main>
+  <header class="wrap">
+    <div class="intro">
+      <h1>Guang Wei</h1>
+      <p>I'm a computer science student at Nanyang Technological University (NTU), Singapore, and I'm interested in AI.</p>
+      <p class="buttons">
+        <a class="button" href="#projects">See my projects</a>
+        <a class="button quiet" href="https://github.com/tgw6201">GitHub profile</a>
+      </p>
+    </div>
+    <img class="cell" src="assets/hero-neuron.webp" width="1426" height="1500" alt="3D model of a neuron: a round cell body, a long thin axon and many branching dendrites">
+  </header>
 
-  <section class="project" id="neuron">
-    <h2>Neuron Mesh Reconstruction</h2>
-    <p>Turns the traced skeleton of a neuron into a 3D surface that can be used for simulation. This is my Final Year Project at NTU, and it is still in progress.</p>
+  <div class="glance wrap">
+    <a href="#neuron"><b>Neuron Mesh Reconstruction</b> Turns traced neurons into 3D models for simulation. My Final Year Project.</a>
+    <a href="#ultrawide"><b>Ultrawide Scaler</b> Uses AI to make ordinary video fill an ultrawide screen, live on YouTube.</a>
+  </div>
+</div>
 
-    <div class="images">
-      <figure>
-        <img src="assets/neuron-skeleton.webp" width="1200" height="1020" alt="A neuron drawn as thin lines joining a tree of dots">
-        <figcaption>Input: a skeleton of 683 points, each with a radius</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/neuron-mesh.webp" width="1200" height="1020" alt="The same neuron as a smooth, solid blue 3D shape with a round cell body and branches">
-        <figcaption>Output: one closed surface of 88,196 triangles</figcaption>
-      </figure>
-      <figure class="wide">
-        <img src="assets/neuron-close.webp" width="1200" height="500" alt="Close-up of a branching point, showing the triangles that make up the surface">
-        <figcaption>Up close, the triangles get smaller where the branches get thinner</figcaption>
-      </figure>
+<main id="main">
+
+  <div id="projects">
+
+    <section class="project wrap first" id="neuron">
+      <div class="lead">
+        <div>
+          <p class="status">Final Year Project at NTU, in progress</p>
+          <h2>Neuron Mesh Reconstruction</h2>
+          <p class="summary">Turns the traced skeleton of a neuron into a 3D model that can be used for simulation.</p>
+          <p>Neurons traced under a microscope are stored as points and lines, with no surface to simulate or print. My program starts from a single sphere at the cell body and grows it along the skeleton, tidying the triangles as it goes, until it covers the whole neuron.</p>
+          <p>It is a reimplementation of a method by <a href="https://doi.org/10.3389/fninf.2022.953930">Zhu et al. (2022)</a>, which was published without source code. I also built a tool that compares it with other meshing programs, and checks whether each result can really be used for simulation.</p>
+          <ul class="tags" aria-label="Built with">
+            <li>Python</li><li>NumPy</li><li>SciPy</li><li>TetGen</li>
+          </ul>
+          <!-- When the repository is public, add:
+          <p><a class="more" href="https://github.com/tgw6201/Neuron_Mesh_Reconstruction">View the code</a></p> -->
+        </div>
+        <figure>
+          <img class="tall" src="assets/neuron-close.webp" width="1400" height="1060" alt="Close-up of a branching point, showing the triangles that make up the surface">
+          <figcaption>The triangles get smaller where the branches get thinner.</figcaption>
+        </figure>
+      </div>
+
+    </section>
+
+    <div class="grow">
+      <div class="wrap">
+        <div>
+          <h3>Watch it grow</h3>
+          <p>The whole neuron comes from one sphere. In 667 small steps, the surface follows the skeleton outwards, and the triangles are evened out after each one.</p>
+          <div class="controls" id="controls" hidden>
+            <button type="button" id="play">Play</button>
+            <input type="range" id="stage" min="0" max="11" value="11" aria-label="Stage of growth">
+          </div>
+          <p class="count" id="count" aria-live="off">Finished: 88,196 triangles</p>
+        </div>
+        <div class="stage" id="frames">
+          <img src="assets/grow-00.webp" width="1000" height="950" loading="lazy" data-step="0" data-triangles="136" alt="The starting sphere">
+          <img src="assets/grow-01.webp" width="1000" height="950" loading="lazy" data-step="30" data-triangles="1376" alt="The neuron after 30 steps">
+          <img src="assets/grow-02.webp" width="1000" height="950" loading="lazy" data-step="75" data-triangles="3896" alt="The neuron after 75 steps">
+          <img src="assets/grow-03.webp" width="1000" height="950" loading="lazy" data-step="120" data-triangles="7364" alt="The neuron after 120 steps">
+          <img src="assets/grow-04.webp" width="1000" height="950" loading="lazy" data-step="180" data-triangles="13550" alt="The neuron after 180 steps">
+          <img src="assets/grow-05.webp" width="1000" height="950" loading="lazy" data-step="240" data-triangles="22058" alt="The neuron after 240 steps">
+          <img src="assets/grow-06.webp" width="1000" height="950" loading="lazy" data-step="300" data-triangles="32002" alt="The neuron after 300 steps">
+          <img src="assets/grow-07.webp" width="1000" height="950" loading="lazy" data-step="375" data-triangles="49076" alt="The neuron after 375 steps">
+          <img src="assets/grow-08.webp" width="1000" height="950" loading="lazy" data-step="450" data-triangles="62032" alt="The neuron after 450 steps">
+          <img src="assets/grow-09.webp" width="1000" height="950" loading="lazy" data-step="540" data-triangles="76674" alt="The neuron after 540 steps">
+          <img src="assets/grow-10.webp" width="1000" height="950" loading="lazy" data-step="630" data-triangles="86274" alt="The neuron after 630 steps">
+          <img class="on" src="assets/grow-11.webp" width="1000" height="950" loading="lazy" data-step="667" data-triangles="88196" alt="The finished neuron with all its branches">
+        </div>
+      </div>
+    </div>
+    <section class="project wrap last" aria-label="More about Neuron Mesh Reconstruction">
+      <h3>From tracing to simulation</h3>
+      <ol class="steps">
+        <li>
+          <img src="assets/neuron-skeleton.webp" width="1200" height="1020" loading="lazy" alt="A neuron drawn as thin lines joining a tree of dots">
+          <p class="figure">683 points</p>
+          <p>The traced skeleton. Each point has a position and a radius.</p>
+        </li>
+        <li>
+          <img src="assets/neuron-mesh.webp" width="1200" height="1020" loading="lazy" alt="The same neuron as a smooth, solid 3D shape">
+          <p class="figure">88,196 triangles</p>
+          <p>One closed surface that never cuts through itself.</p>
+        </li>
+        <li>
+          <img src="assets/neuron-volume.webp" width="1200" height="1020" loading="lazy" alt="A branch that is whole at the bottom and sliced open above, showing the tetrahedra that fill the inside">
+          <p class="figure">138,781 tetrahedra</p>
+          <p>The solid inside, shown with one branch sliced open. TetGen fills it, and simulations run on it.</p>
+        </li>
+      </ol>
+      <h3>Surface meshing challenges</h3>
+      <div class="hard">
+        <div class="pair">
+          <figure>
+            <img src="assets/defect-before.webp" width="960" height="816" loading="lazy" alt="Two branches passing through each other, with the clashing triangles marked in red">
+            <figcaption>September: two branches cut through each other (red)</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/defect-after.webp" width="960" height="816" loading="lazy" alt="The same spot, where the two branches now join smoothly">
+            <figcaption>Now: the same spot, properly joined</figcaption>
+          </figure>
+        </div>
+        <dl class="points">
+          <div>
+            <dt>A mesh can look perfect and still fail</dt>
+            <dd>When two branches pass through each other, every triangle still looks fine up close, but a simulation can't use the result. An early version left 639 clashing triangles in this neuron. Now there are none.</dd>
+          </div>
+          <div>
+            <dt>Thick and thin in the same cell</dt>
+            <dd>The cell body is about 38 times as thick as the thinnest branch, so one triangle size can't suit both. The size follows the thickness at each point.</dd>
+          </div>
+          <div>
+            <dt>No silent failures</dt>
+            <dd>Every result is measured from the finished file, not from what the program says about itself, and the pass marks are written down before a test run.</dd>
+          </div>
+        </dl>
+      </div>
+      <h3>Compared with other meshers</h3>
+      <p>The same neuron in three programs, seen from the same angles: a branching point, then the cell body. All three pass the basic checks here. What differs is the shape of the triangles, which matters for a simulation, and the speed.</p>
+      <div class="meshers">
+        <div>
+          <h4>This project</h4>
+          <div class="views">
+            <img src="assets/mesher-ours-branch.webp" width="960" height="720" loading="lazy" alt="This project, a branching point: small, even triangles">
+            <img src="assets/mesher-ours-body.webp" width="960" height="720" loading="lazy" alt="This project, the cell body and the start of its branches">
+          </div>
+          <p>Even triangles that get smaller as the branch gets thinner.</p>
+        </div>
+        <div>
+          <h4><a href="https://github.com/SpinDoctorMRI/Alpha_Mesh_Swc">Alpha_Mesh_Swc</a></h4>
+          <div class="views">
+            <img src="assets/mesher-ams-branch.webp" width="960" height="720" loading="lazy" alt="Alpha_Mesh_Swc, a branching point: few, large and often long triangles">
+            <img src="assets/mesher-ams-body.webp" width="960" height="720" loading="lazy" alt="Alpha_Mesh_Swc, the cell body and the start of its branches">
+          </div>
+          <p>A light, coarse mesh. Many of its triangles are long and thin.</p>
+        </div>
+        <div>
+          <h4><a href="https://github.com/BlueBrain/Ultraliser">Ultraliser</a></h4>
+          <div class="views">
+            <img src="assets/mesher-ultra-branch.webp" width="960" height="720" loading="lazy" alt="Ultraliser, a branching point: grid-like triangles and thicker branches">
+            <img src="assets/mesher-ultra-body.webp" width="960" height="720" loading="lazy" alt="Ultraliser, the cell body and the start of its branches">
+          </div>
+          <p>Very fast, because it builds on a grid. Branches come out about 1.5 times as thick as traced.</p>
+        </div>
+      </div>
+      <div class="scroll">
+        <table>
+          <thead>
+            <tr><td></td><th scope="col">This project</th><th scope="col">Alpha_<wbr>Mesh_<wbr>Swc</th><th scope="col">Ultraliser</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Triangles with an angle below 30°</th><td><b>0.1%</b></td><td>60.6%</td><td>6.9%</td></tr>
+            <tr><th scope="row">Time</th><td>124 s</td><td>134 s</td><td><b>2.4 s</b></td></tr>
+            <tr><th scope="row">Triangles</th><td>88,196</td><td>6,946</td><td>71,308</td></tr>
+            <tr><th scope="row">Skeleton inside the mesh</th><td>Over 99.9%</td><td>Over 99.9%</td><td>Over 99.9%</td></tr>
+            <tr><th scope="row">Closed, in one piece</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+            <tr><th scope="row">Triangles cutting through others</th><td>0</td><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Accepted by TetGen</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="credit">One neuron and one run each, on the same computer, so this doesn't show which program is best overall. Ultraliser ran at resolution 256 with <span class="nowrap">--solid</span>, the settings that worked best for it in my tests.</p>
+      <p class="credit">Neuron: mouse retinal ganglion cell <a href="https://doi.org/10.1016/j.visres.2010.08.039">Badea2011Fig2Ca-R</a>, from <a href="https://neuromorpho.org">NeuroMorpho.Org</a>.</p>
+    </section>
+
+    <div class="tint">
+      <section class="project wrap" id="ultrawide">
+        <div class="lead even">
+          <div>
+            <p class="status">Personal project</p>
+            <h2>Ultrawide Scaler</h2>
+            <p class="summary">Makes ordinary 16:9 video fill an ultrawide screen, without cutting anything off.</p>
+            <ul class="tags" aria-label="Built with">
+              <li>Python</li><li>JavaScript</li><li>ONNX Runtime</li><li>FFmpeg</li><li>U2-Net</li><li>YuNet</li>
+            </ul>
+            <!-- When the project is on GitHub, add:
+            <p><a class="more" href="https://github.com/tgw6201/Ultrawide_scaler">View the code</a></p> -->
+          </div>
+          <div>
+            <p>Two small AI models find what matters in the picture, such as faces, things that stand out and lettering. Those parts keep their shape as well as possible, and the background stretches to fill the rest. Each shot gets one steady shape, so the picture hardly wobbles.</p>
+            <p>It works live on YouTube through a Chrome extension, or converts a video file. Everything runs on your own computer.</p>
+          </div>
+        </div>
+
+        <fieldset class="compare">
+          <legend>Compare the picture</legend>
+          <div class="switch">
+            <input type="radio" name="view" id="view-before"><label for="view-before">Original</label>
+            <input type="radio" name="view" id="view-zoom"><label for="view-zoom">Zoomed in</label>
+            <input type="radio" name="view" id="view-after" checked><label for="view-after">Fitted</label>
+          </div>
+          <div class="screen">
+            <img src="assets/ultrawide-before.webp" width="1720" height="720" loading="lazy" alt="Original: a cartoon scene with black bars on the left and right of the screen">
+            <img class="zoom" src="assets/ultrawide-zoom.webp" width="1720" height="720" loading="lazy" alt="Zoomed in: the scene fills the screen, but the top and bottom are cut off">
+            <img class="after" src="assets/ultrawide-after.webp" width="1720" height="720" loading="lazy" alt="Fitted: the same scene fills the screen, and the characters stay close to their true shape">
+          </div>
+        </fieldset>
+        <p class="credit">Pictures adapted from <a href="https://peach.blender.org">Big Buck Bunny</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
+
+        <h3>Compared with zooming in</h3>
+        <div class="versus">
+          <div>
+            <figure>
+              <div class="lost">
+                <img src="assets/scene-original.webp" width="1280" height="720" loading="lazy" alt="The full picture: a squirrel holds up a ball next to a butterfly. The top and bottom are marked in red as cut off">
+                <span><b>Cut off</b></span>
+                <span><b>Cut off</b></span>
+              </div>
+              <figcaption><b>The full picture.</b> Zooming in loses everything in the red areas.</figcaption>
+            </figure>
+            <p>The usual way to fill an ultrawide screen is to zoom in until the black bars are gone. Shapes stay true, but <b>26% of the picture is lost</b>, half at the top and half at the bottom. Here that takes part of the ball, the ear tips and the top of the butterfly's wing.</p>
+          </div>
+          <div class="results">
+            <figure>
+              <img src="assets/scene-zoom.webp" width="1290" height="540" loading="lazy" alt="Zoomed in: the ball, the ear tips and the wing are cut off by the edge of the screen">
+              <figcaption><b>Zoomed in:</b> 74% of the picture is left</figcaption>
+            </figure>
+            <figure>
+              <img src="assets/scene-fitted.webp" width="1290" height="540" loading="lazy" alt="Ultrawide Scaler: the whole ball, both ears and the whole wing are on the screen">
+              <figcaption><b>Ultrawide Scaler:</b> 100% of the picture is left, with some parts stretched</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <h3>How it decides</h3>
+        <div class="decide">
+          <figure>
+            <img src="assets/ultrawide-matters.webp" width="1280" height="720" loading="lazy" alt="The cartoon scene with the characters in full colour and the background in dark blue">
+            <figcaption><b>1. Find what matters.</b> This is what the AI models see: the characters stay lit, and the blue parts are free to stretch.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/ultrawide-grid.webp" width="1720" height="720" loading="lazy" alt="The fitted scene with a grid on top: the cells are nearly square on the characters and wide near the edges">
+            <figcaption><b>2. Size each row and column.</b> The grid was even at first. It stays nearly square on the characters and gets wide at the edges.</figcaption>
+          </figure>
+        </div>
+
+        <div class="lead even result">
+          <div>
+            <h3>How well it works</h3>
+            <p>Stretching a 16:9 picture evenly makes everything 34% too wide. In my seven test videos, the parts that matter were only 10 to 22% off their true shape.</p>
+            <p>People and lettering alone were 18% off on average. The hardest case is a face that fills the whole picture: then nothing can give way, and everything gets a third wider.</p>
+          </div>
+          <div>
+            <p class="chart-title" id="chart">How far the parts that matter are off their true shape</p>
+            <ul class="bars" aria-labelledby="chart">
+            <li class="plain"><span>Stretched evenly</span><span class="bar"><i style="width:100.0%"></i></span><b>34%</b></li>
+            <li><span>Talk</span><span class="bar"><i style="width:29.4%"></i></span><b>10%</b></li>
+            <li><span>Big Buck Bunny</span><span class="bar"><i style="width:32.4%"></i></span><b>11%</b></li>
+            <li><span>Llama cartoon</span><span class="bar"><i style="width:35.3%"></i></span><b>12%</b></li>
+            <li><span>Bike track</span><span class="bar"><i style="width:35.3%"></i></span><b>12%</b></li>
+            <li><span>Music video</span><span class="bar"><i style="width:38.2%"></i></span><b>13%</b></li>
+            <li><span>Mountain road</span><span class="bar"><i style="width:58.8%"></i></span><b>20%</b></li>
+            <li><span>City streets</span><span class="bar"><i style="width:64.7%"></i></span><b>22%</b></li>
+            </ul>
+          </div>
+        </div>
+
+        <dl class="facts">
+          <div><dt>5 MB</dt><dd>for both AI models together</dd></div>
+          <div><dt>About 6 seconds</dt><dd>until a YouTube video opens up to fill the screen</dd></div>
+          <div><dt>About 40 seconds</dt><dd>to convert a minute of 30 fps video, with an RTX&nbsp;5070</dd></div>
+        </dl>
+      </section>
     </div>
 
-    <p>Neurons traced under a microscope are stored as points and lines, with no surface to simulate or print. My program starts from a single sphere at the cell body and grows it along the skeleton, tidying the triangles as it goes, until it covers the whole neuron.</p>
-    <p>It is a reimplementation of a method by <a href="https://doi.org/10.3389/fninf.2022.953930">Zhu et al. (2022)</a>, which was published without source code. I also built a tool that compares it with other meshing programs, and checks whether each result can really be used for simulation.</p>
-    <p class="tech">Python, NumPy, SciPy, TetGen</p>
-    <p class="credit">Neuron: mouse retinal ganglion cell <a href="https://doi.org/10.1016/j.visres.2010.08.039">Badea2011Fig2Ca-R</a>, from <a href="https://neuromorpho.org">NeuroMorpho.Org</a>.</p>
-    <!-- When the repository is public, add:
-    <p><a href="https://github.com/tgw6201/Neuron_Mesh_Reconstruction">View the code</a></p> -->
-  </section>
+  </div>
 
-  <section class="project" id="ultrawide">
-    <h2>Ultrawide Scaler</h2>
-    <p>Makes ordinary 16:9 video fill an ultrawide screen, without cutting anything off.</p>
-
-    <div class="images">
-      <figure>
-        <img src="assets/ultrawide-before.webp" width="1720" height="720" loading="lazy" alt="A cartoon scene on an ultrawide screen, with black bars on the left and right">
-        <figcaption>Before: black bars on both sides</figcaption>
-      </figure>
-      <figure>
-        <img src="assets/ultrawide-after.webp" width="1720" height="720" loading="lazy" alt="The same scene filling the whole screen, with the characters close to their original shape">
-        <figcaption>After: the tree and grass stretch, while the characters stay close to their true shape</figcaption>
-      </figure>
+  <section class="about wrap" id="about">
+    <h2>About</h2>
+    <div>
+      <p class="summary">I study computer science at NTU in Singapore, and I'm interested in AI. I'm currently working on my Final Year Project, which turns traced neurons into 3D models for simulation.</p>
+      <h3>What I worked with in these projects</h3>
+      <dl class="skills">
+        <div><dt>Languages</dt><dd>Python, JavaScript</dd></div>
+        <div><dt>AI and vision</dt><dd>PyTorch, ONNX Runtime, U2-Net, YuNet</dd></div>
+        <div><dt>3D and numerical</dt><dd>NumPy, SciPy, TetGen</dd></div>
+        <div><dt>Video and browser</dt><dd>FFmpeg, Chrome extensions</dd></div>
+      </dl>
+      <h3>More on GitHub</h3>
+      <ul class="more">
+        <li><a href="https://github.com/tgw6201/micrograd_cpp">micrograd-cpp</a> A small neural network engine written from scratch in C++, based on Andrej Karpathy's micrograd. <span>2025</span></li>
+        <li><a href="https://github.com/tgw6201/SummerBuild2025">Calorie Chat</a> A web app that tracks calories and suggests recipes with AI, built in a team of four. <span>2025</span></li>
+        <li><a href="https://github.com/tgw6201/SC1015">Heart disease prediction</a> A comparison of four machine learning models on patient data, made with a teammate for a data science course. <span>2024</span></li>
+      </ul>
     </div>
-
-    <p>Two small AI models find what matters in the picture, such as faces, things that stand out and lettering. Those parts keep their shape as well as possible, and the background stretches to fill the rest. Each shot gets one steady shape, so the picture hardly wobbles.</p>
-    <p>It works live on YouTube through a Chrome extension, or converts a video file. Everything runs on your own computer, and the models are only 5 MB together.</p>
-    <p class="tech">Python, JavaScript, ONNX Runtime, FFmpeg, U2-Net, YuNet</p>
-    <p class="credit">Pictures adapted from <a href="https://peach.blender.org">Big Buck Bunny</a>, © Blender Foundation, <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</p>
-    <!-- When the project is on GitHub, add:
-    <p><a href="https://github.com/tgw6201/Ultrawide_scaler">View the code</a></p> -->
   </section>
 
 </main>
 
 <footer>
-  <p><a href="https://github.com/tgw6201">github.com/tgw6201</a></p>
+  <div class="wrap">
+    <p>Guang Wei</p>
+    <p><a href="https://github.com/tgw6201">github.com/tgw6201</a></p>
+    <p><a href="#top">Back to top</a></p>
+  </div>
 </footer>
+
+<script>
+{
+  const stage = document.getElementById('stage');
+  const play = document.getElementById('play');
+  const count = document.getElementById('count');
+  const frames = [...document.querySelectorAll('#frames img')];
+  const last = frames.length - 1;
+  let timer = 0;
+
+  const show = (n) => {
+    stage.value = n;
+    frames.forEach((frame, i) => frame.classList.toggle('on', i === n));
+    const triangles = Number(frames[n].dataset.triangles).toLocaleString('en');
+    count.textContent = n === last ? `Finished: ${triangles} triangles` : `Step ${frames[n].dataset.step}: ${triangles} triangles`;
+  };
+  const stop = () => {
+    clearInterval(timer);
+    timer = 0;
+    play.textContent = 'Play';
+  };
+
+  stage.addEventListener('input', () => {
+    stop();
+    show(Number(stage.value));
+  });
+  play.addEventListener('click', () => {
+    if (timer) return stop();
+    if (Number(stage.value) === last) show(0);
+    play.textContent = 'Pause';
+    timer = setInterval(() => {
+      show(Number(stage.value) + 1);
+      if (Number(stage.value) === last) stop();
+    }, 450);
+  });
+  document.getElementById('controls').hidden = false;
+}
+</script>
 
 </body>
 </html>
